@@ -8,7 +8,7 @@ Framework: **Swift Testing** (`import Testing`, `@Test`, `#expect`, `#expect(thr
 | TC1 | **Negative** | `TaskValidatorTests.emptyTitleIsRejected` | title `"   "`, duration 30 | throws `.emptyTitle`; message "Title can't be empty." |
 | TC2 | **Negative** | `SleepValidatorTests.tooShortSleepIsRejected` | bed 2026-11-20 23:30, wake 2026-11-21 00:00, now 2026-11-21 09:00 | throws `.sleepTooShort(minHours: 1)` |
 | TC3 | Business rule | `SleepRegularityTests.crossMidnightScore` | bedtimes 23:00, 23:30, 00:00; wakes 07:00, 07:00, 07:30 | score 81, label "Very regular", average bedtime "23:30" |
-| TC4 | Business rule | `RecommendationEngineTests.demoDataRecommendsMorning` | `DemoData.make(reference: 2026-11-20 12:00 UTC)` | includes R1 with "morning"; includes R4; no R3 |
+| TC4 | Business rule | `DemoDataTests.demoDataRecommendsMorning` | `DemoData.make(reference: 2026-11-20 12:00 UTC)` | includes R1 with "morning"; includes R4; no R3 |
 | TC5 | **State** | `FocusTimerTests.snapshotRestoreKeepsRemainingTime` | start at t0, pause at t0+10 min, encode JSON, decode, resume at t0+60 min | state running(focus); remaining = 15 min at resume |
 | TC6 | **State / persistence** (app) | `DaySyncTests/PersistenceTests.taskSurvivesContainerReload` | on-disk store in a temp dir: insert TaskItem "Persist me", save, release container, create a new container on the same URL, fetch | 1 task titled "Persist me" (simulates full app close) |
 
