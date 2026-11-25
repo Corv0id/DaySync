@@ -1,0 +1,8 @@
+# Build artifacts and caches (also excluded from the submission ZIP)
+build
+DerivedData
+.build
+.swiftpm
+xcuserdata
+*.xcuserstate
+.DS_Store
