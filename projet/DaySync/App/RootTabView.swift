@@ -17,7 +17,7 @@ struct RootTabView: View {
             .tag(AppTab.today)
 
             NavigationStack {
-                ContentUnavailableView("Sleep", systemImage: "bed.double", description: Text("Sleep tracking comes next."))
+                SleepView()
             }
             .tabItem { Label("Sleep", systemImage: "bed.double") }
             .tag(AppTab.sleep)
