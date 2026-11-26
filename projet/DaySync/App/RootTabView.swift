@@ -8,7 +8,7 @@ struct RootTabView: View {
         @Bindable var router = router
         TabView(selection: $router.selectedTab) {
             NavigationStack {
-                ContentUnavailableView("Today", systemImage: "checklist", description: Text("Task planning comes next."))
+                TodayView()
             }
             .tabItem { Label("Today", systemImage: "checklist") }
             .tag(AppTab.today)
