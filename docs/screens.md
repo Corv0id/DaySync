@@ -49,7 +49,7 @@ Before the oral: fresh install → Insights → ⚙ → **Load demo data**.
 3. **Action 2, sleep**: Sleep tab → regularity card (score and label) → add last night 23:30 → 07:15 → list and score update.
 4. **Action 3, focus**: from TaskDetail tap "Focus on this task" → Focus tab shows the task title (M2 cross-view context) → Start → Pause → Resume. (For the demo, the debug-only "demo speed" toggle shortens focus to 1 min and breaks to 20 s, so the break and the logged session are visible.)
 5. **Action 4, stats + recommendations**: Insights → weekly numbers and bars → tap the "Plan deep work in the morning" recommendation → detail shows the reason with numbers.
-6. **Negative cases (M5)**: (a) add a task with an empty title → red "Title can't be empty.", sheet stays open; (b) add sleep with wake = bed + 30 min → "Sleep must last at least 1 hour."; (c) duplicate task title → "A task with this title already exists today."
+6. **Negative cases (M5)**: (a) add a task with an empty title → red "Title can't be empty.", sheet stays open; (b) add sleep with wake = bed + 30 min → "Sleep must last at least 1 hour."; (c) duplicate task title → "A task with this title already exists on this day."
 7. **State test (M7)**: timer running → rotate → switch tab → kill the app → relaunch: data and timer are intact.
 8. **Navigation**: back from the detail screens and switch tabs; the selection is kept.
 9. **Questions**: open Xcode at the 3 prepared passages (docs/oral-prep.md).
