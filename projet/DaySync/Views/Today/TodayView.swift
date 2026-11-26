@@ -10,6 +10,9 @@ struct TodayView: View {
     @Query private var allTasks: [TaskItem]
     @Query private var goals: [DailyGoal]
 
+    @State private var showAddTask = false
+    @State private var showGoalEditor = false
+
     /// The selected day survives tab switches and rotation. Stored as a stamp so it
     /// round-trips through `@SceneStorage`; `0` means "today".
     @SceneStorage("today.selectedDay") private var selectedDayStamp: Double = 0
@@ -77,6 +80,28 @@ struct TodayView: View {
             }
         }
         .navigationTitle("Today")
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button {
+                    showAddTask = true
+                } label: {
+                    Label("Add task", systemImage: "plus")
+                }
+            }
+            ToolbarItem(placement: .secondaryAction) {
+                Button {
+                    showGoalEditor = true
+                } label: {
+                    Label("Daily goal", systemImage: "target")
+                }
+            }
+        }
+        .sheet(isPresented: $showAddTask) {
+            TaskFormView(day: selectedDay)
+        }
+        .sheet(isPresented: $showGoalEditor) {
+            GoalEditorView(day: selectedDay)
+        }
     }
 
     private func toggle(_ task: TaskItem) {
