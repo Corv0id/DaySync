@@ -6,3 +6,6 @@ DerivedData
 xcuserdata
 *.xcuserstate
 .DS_Store
+
+# Submission archive (built by scripts/make_zip.sh)
+EXAM_MOBILE_*.zip
