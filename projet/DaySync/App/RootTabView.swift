@@ -2,6 +2,7 @@ import SwiftUI
 
 struct RootTabView: View {
     @Environment(AppRouter.self) private var router
+    @State private var showSettings = false
 
     var body: some View {
         @Bindable var router = router
@@ -26,9 +27,19 @@ struct RootTabView: View {
 
             NavigationStack {
                 ContentUnavailableView("Insights", systemImage: "chart.bar", description: Text("Weekly stats come next."))
+                    .toolbar {
+                        Button {
+                            showSettings = true
+                        } label: {
+                            Label("Settings", systemImage: "gearshape")
+                        }
+                    }
             }
             .tabItem { Label("Insights", systemImage: "chart.bar") }
             .tag(AppTab.insights)
+            .sheet(isPresented: $showSettings) {
+                SettingsView()
+            }
         }
     }
 }
