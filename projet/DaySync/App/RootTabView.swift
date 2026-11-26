@@ -6,7 +6,6 @@ struct RootTabView: View {
     @Environment(FocusTimerStore.self) private var focusStore
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
-    @State private var showSettings = false
 
     var body: some View {
         @Bindable var router = router
@@ -30,20 +29,10 @@ struct RootTabView: View {
             .tag(AppTab.focus)
 
             NavigationStack {
-                ContentUnavailableView("Insights", systemImage: "chart.bar", description: Text("Weekly stats come next."))
-                    .toolbar {
-                        Button {
-                            showSettings = true
-                        } label: {
-                            Label("Settings", systemImage: "gearshape")
-                        }
-                    }
+                InsightsView()
             }
             .tabItem { Label("Insights", systemImage: "chart.bar") }
             .tag(AppTab.insights)
-            .sheet(isPresented: $showSettings) {
-                SettingsView()
-            }
         }
         // Phase ends must be applied even when the Focus tab is not visible, so the loop lives here.
         .task {
