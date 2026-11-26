@@ -4,6 +4,8 @@ import SwiftData
 @main
 struct DaySyncApp: App {
     @State private var router = AppRouter()
+    /// Restores a running timer from UserDefaults before the first screen appears.
+    @State private var focusStore = FocusTimerStore()
 
     let container: ModelContainer
 
@@ -19,6 +21,7 @@ struct DaySyncApp: App {
         WindowGroup {
             RootTabView()
                 .environment(router)
+                .environment(focusStore)
         }
         .modelContainer(container)
     }
