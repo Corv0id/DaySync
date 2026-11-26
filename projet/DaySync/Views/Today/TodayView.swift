@@ -69,8 +69,10 @@ struct TodayView: View {
             } else {
                 Section {
                     ForEach(orderedTasks) { task in
-                        TaskRow(task: task) {
-                            toggle(task)
+                        NavigationLink(value: task) {
+                            TaskRow(task: task) {
+                                toggle(task)
+                            }
                         }
                     }
                     .onDelete { offsets in
@@ -78,6 +80,9 @@ struct TodayView: View {
                     }
                 }
             }
+        }
+        .navigationDestination(for: TaskItem.self) { task in
+            TaskDetailView(task: task)
         }
         .navigationTitle("Today")
         .toolbar {
