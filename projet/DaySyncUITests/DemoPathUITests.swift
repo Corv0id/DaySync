@@ -149,6 +149,23 @@ final class DemoPathUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["Gym"].exists)
     }
 
+    // M5 (permission refused): denying notifications switches the reminder back off and explains how to enable it.
+    func testBedtimeReminderDeniedShowsMessage() {
+        tab("Insights").tap()
+        app.buttons["Settings"].tap()
+        let toggle = app.switches["Remind me before bed"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        toggle.switches.firstMatch.tap()
+
+        let dontAllow = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Don’t Allow"]
+        if dontAllow.waitForExistence(timeout: 5) { dontAllow.tap() }
+
+        XCTAssertTrue(app.staticTexts["Notifications are disabled. Enable them in Settings to get reminders."].waitForExistence(timeout: 5))
+        XCTAssertEqual(toggle.value as? String, "0", "the switch goes back off")
+        XCTAssertTrue(app.descendants(matching: .any)["Open Settings"].exists)
+        snapshot("08-reminder-denied")
+    }
+
     // Action 1: ticking a task updates the goal progress.
     func testMarkingATaskDoneUpdatesGoal() {
         XCTAssertTrue(app.staticTexts["0 of 3 tasks done"].waitForExistence(timeout: 5))
