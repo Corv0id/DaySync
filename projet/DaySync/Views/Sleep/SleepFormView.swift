@@ -17,7 +17,9 @@ struct SleepFormView: View {
         let today = calendar.startOfDay(for: now)
         let yesterday = calendar.date(byAdding: .day, value: -1, to: today) ?? today
         _bedtime = State(initialValue: calendar.date(bySettingHour: 23, minute: 0, second: 0, of: yesterday) ?? yesterday)
-        _wakeTime = State(initialValue: calendar.date(bySettingHour: 7, minute: 0, second: 0, of: today) ?? today)
+        // Before 07:00 the default would be in the future and always rejected, so use the current time instead.
+        let sevenAM = calendar.date(bySettingHour: 7, minute: 0, second: 0, of: today) ?? today
+        _wakeTime = State(initialValue: min(sevenAM, now))
     }
 
     var body: some View {

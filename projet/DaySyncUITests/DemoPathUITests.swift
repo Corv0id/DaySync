@@ -66,6 +66,24 @@ final class DemoPathUITests: XCTestCase {
         app.buttons["Reset"].tap()
     }
 
+    // Action 1: ticking a task updates the goal progress.
+    func testMarkingATaskDoneUpdatesGoal() {
+        XCTAssertTrue(app.staticTexts["0 of 3 tasks done"].waitForExistence(timeout: 5))
+        app.buttons["Mark done"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["1 of 3 tasks done"].waitForExistence(timeout: 3))
+    }
+
+    // Action 2: logging last night with the default times (23:00 → 07:00, or now if earlier) saves it and closes the sheet.
+    func testLoggingANightSaves() {
+        tab("Sleep").tap()
+        app.navigationBars["Sleep"].buttons["Log a night"].tap()
+        let form = app.navigationBars["Log a night"]
+        XCTAssertTrue(form.waitForExistence(timeout: 5))
+        form.buttons["Save"].tap()
+        XCTAssertTrue(form.waitForNonExistence(timeout: 5), "a valid night closes the sheet")
+        XCTAssertTrue(app.navigationBars["Sleep"].exists)
+    }
+
     // Action 4 + M2: a recommendation is passed to its detail screen, which shows the reason.
     func testInsightsRecommendationDetail() {
         tab("Insights").tap()
