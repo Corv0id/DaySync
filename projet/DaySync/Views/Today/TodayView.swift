@@ -75,6 +75,15 @@ struct TodayView: View {
                                 toggle(task)
                             }
                         }
+                        // Swipe right to tick or untick; swipe left still deletes (onDelete below).
+                        .swipeActions(edge: .leading) {
+                            Button {
+                                toggle(task)
+                            } label: {
+                                Label(task.isDone ? "Not done" : "Done", systemImage: task.isDone ? "arrow.uturn.backward" : "checkmark")
+                            }
+                            .tint(task.isDone ? .gray : .green)
+                        }
                     }
                     .onDelete { offsets in
                         delete(orderedTasks, at: offsets)

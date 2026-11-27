@@ -188,6 +188,18 @@ final class DemoPathUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Imported 0 nights (4 skipped)."].waitForExistence(timeout: 5))
     }
 
+    // Swipe right marks a task done; swipe left still deletes.
+    func testSwipeActionsCompleteAndDelete() {
+        XCTAssertTrue(app.staticTexts["0 of 3 tasks done"].waitForExistence(timeout: 5))
+        app.cells.containing(.staticText, identifier: "Gym").firstMatch.swipeRight()
+        app.buttons["Done"].tap()
+        XCTAssertTrue(app.staticTexts["1 of 3 tasks done"].waitForExistence(timeout: 3))
+
+        app.cells.containing(.staticText, identifier: "Revise algorithms").firstMatch.swipeLeft()
+        app.buttons["Delete"].tap()
+        XCTAssertTrue(app.staticTexts["Revise algorithms"].waitForNonExistence(timeout: 3))
+    }
+
     // Action 1: ticking a task updates the goal progress.
     func testMarkingATaskDoneUpdatesGoal() {
         XCTAssertTrue(app.staticTexts["0 of 3 tasks done"].waitForExistence(timeout: 5))
