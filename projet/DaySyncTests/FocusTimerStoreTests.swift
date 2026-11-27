@@ -31,6 +31,19 @@ struct FocusTimerStoreTests {
         #expect(relaunched.linkedTaskID == taskID)
     }
 
+    @Test func chosenLengthSurvivesARelaunchAndIsIgnoredWhileRunning() throws {
+        let defaults = makeDefaults()
+        let context = try makeContext()
+        let store = FocusTimerStore(defaults: defaults)
+        store.setConfig(try FocusConfig.custom(focusMinutes: 40, breakMinutes: 8))
+        #expect(FocusTimerStore(defaults: defaults).timer.config.focus == 40 * 60, "saved with the timer JSON")
+
+        store.start(taskID: nil, now: t0, in: context)
+        store.setConfig(.deepWork)
+        #expect(store.timer.config.focus == 40 * 60, "a running block keeps its length")
+        #expect(store.timer.remaining(now: t0) == 40 * 60)
+    }
+
     @Test func catchUpLogsTheBlockAndItsBreakOnce() throws {
         let defaults = makeDefaults()
         let context = try makeContext()

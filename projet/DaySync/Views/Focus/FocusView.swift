@@ -9,6 +9,7 @@ struct FocusView: View {
     @Query private var tasks: [TaskItem]
     @Query private var sessions: [FocusSession]
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @State private var showCustomLength = false
 
     /// The task chosen in TaskDetailView, or the one the running block was started for (kept after a relaunch).
     private var linkedTask: TaskItem? {
@@ -38,6 +39,7 @@ struct FocusView: View {
                         .accessibilityLabel("Time remaining")
                         .accessibilityValue(remaining.formatted(.units(allowed: [.minutes, .seconds], width: .wide)))
                 }
+                lengthMenu
                 controls
                 VStack(spacing: 4) {
                     Text("Focus blocks completed: \(store.timer.completedFocusBlocks)")
@@ -56,6 +58,29 @@ struct FocusView: View {
             .frame(maxWidth: .infinity)
         }
         .navigationTitle("Focus")
+        .sheet(isPresented: $showCustomLength) {
+            FocusLengthView(current: store.timer.config)
+        }
+    }
+
+    /// Only while idle: a running block keeps the length it started with.
+    @ViewBuilder private var lengthMenu: some View {
+        if store.isIdle {
+            Menu {
+                Button("25 min focus, 5 min break") { store.setConfig(.standard) }
+                Button("50 min focus, 10 min break") { store.setConfig(.deepWork) }
+                Button("Custom length…") { showCustomLength = true }
+            } label: {
+                Label("Length: \(lengthLabel)", systemImage: "slider.horizontal.3")
+            }
+            .buttonStyle(.bordered)
+        }
+    }
+
+    private var lengthLabel: String {
+        let config = store.timer.config
+        if config == .demo { return "demo speed" }
+        return "\(Int(config.focus / 60)) / \(Int(config.shortBreak / 60)) min"
     }
 
     @ViewBuilder private var taskHeader: some View {

@@ -66,11 +66,16 @@ final class FocusTimerStore {
         }
     }
 
-    /// Demo speed (1 min focus, 20 s breaks) can only change while idle, so a running block keeps its length.
-    func setDemoSpeed(_ on: Bool) {
+    /// The block lengths can only change while idle, so a running block keeps its length.
+    /// The config is part of the saved timer JSON, so the chosen length survives a full close.
+    func setConfig(_ config: FocusConfig) {
         guard isIdle else { return }
-        timer.config = on ? .demo : .standard
+        timer.config = config
         save()
+    }
+
+    func setDemoSpeed(_ on: Bool) {
+        setConfig(on ? .demo : .standard)
     }
 
     /// A break belongs to the focus block just before it, which is the most recent session.

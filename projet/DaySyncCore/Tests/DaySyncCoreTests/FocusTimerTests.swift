@@ -169,3 +169,52 @@ struct FocusTimerTests {
         #expect(FocusConfig.demo.focus == 60)
     }
 }
+
+struct FocusConfigCustomTests {
+    @Test func customLengthsBuildTheConfig() throws {
+        let config = try FocusConfig.custom(focusMinutes: 40, breakMinutes: 8)
+        #expect(config.focus == 40 * 60)
+        #expect(config.shortBreak == 8 * 60)
+        #expect(config.longBreak == 24 * 60)
+        #expect(config.longBreakEvery == 4)
+    }
+
+    @Test func limitsAreInclusive() throws {
+        _ = try FocusConfig.custom(focusMinutes: 5, breakMinutes: 1)
+        _ = try FocusConfig.custom(focusMinutes: 120, breakMinutes: 30)
+    }
+
+    @Test func focusLengthOutOfRangeIsRejected() {
+        for minutes in [0, 4, 121] {
+            #expect(throws: ValidationError.focusLengthOutOfRange(min: 5, max: 120)) {
+                try FocusConfig.custom(focusMinutes: minutes, breakMinutes: 5)
+            }
+        }
+        #expect(ValidationError.focusLengthOutOfRange(min: 5, max: 120).message == "Focus length must be between 5 and 120 minutes.")
+    }
+
+    @Test func breakLengthOutOfRangeIsRejected() {
+        for minutes in [0, 31] {
+            #expect(throws: ValidationError.breakLengthOutOfRange(min: 1, max: 30)) {
+                try FocusConfig.custom(focusMinutes: 25, breakMinutes: minutes)
+            }
+        }
+        #expect(ValidationError.breakLengthOutOfRange(min: 1, max: 30).message == "Break length must be between 1 and 30 minutes.")
+    }
+
+    @Test func focusLengthIsCheckedBeforeBreakLength() {
+        #expect(throws: ValidationError.focusLengthOutOfRange(min: 5, max: 120)) {
+            try FocusConfig.custom(focusMinutes: 0, breakMinutes: 0)
+        }
+    }
+
+    @Test func aCustomTimerRunsForTheChosenLength() throws {
+        var timer = FocusTimer(config: try FocusConfig.custom(focusMinutes: 40, breakMinutes: 8))
+        let t0 = Date(timeIntervalSince1970: 1_763_632_800)
+        _ = timer.handle(.start, now: t0)
+        #expect(timer.remaining(now: t0) == 40 * 60)
+        let finished = timer.handle(.tick, now: t0.addingTimeInterval(40 * 60))
+        #expect(finished?.plannedMinutes == 40)
+        #expect(timer.remaining(now: t0.addingTimeInterval(40 * 60)) == 8 * 60)
+    }
+}

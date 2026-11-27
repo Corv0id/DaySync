@@ -11,7 +11,7 @@ final class DemoPathUITests: XCTestCase {
         app = XCUIApplication()
         app.launchArguments = ["-seedDemoData"]
         app.launch()
-        resetTimerIfNeeded()
+        resetFocusDefaults()
         tab("Today").tap()
     }
 
@@ -231,6 +231,75 @@ final class DemoPathUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["Welcome to DaySync"].exists)
     }
 
+    // Custom focus length: presets and a custom value, bad values are rejected, the choice survives a relaunch.
+    func testCustomFocusLengthValidatesAndSurvivesRelaunch() {
+        tab("Focus").tap()
+        let lengthMenu = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Length:'")).firstMatch
+        XCTAssertTrue(lengthMenu.waitForExistence(timeout: 5))
+        XCTAssertEqual(lengthMenu.label, "Length: 25 / 5 min")
+
+        lengthMenu.tap()
+        app.buttons["Custom length…"].tap()
+        let form = app.navigationBars["Custom length"]
+        XCTAssertTrue(form.waitForExistence(timeout: 5))
+        replaceText(in: app.textFields["Focus (minutes)"], with: "0")
+        form.buttons["Save"].tap()
+        XCTAssertTrue(app.staticTexts["Focus length must be between 5 and 120 minutes."].waitForExistence(timeout: 3))
+        XCTAssertTrue(form.exists, "the sheet must stay open after an error")
+
+        replaceText(in: app.textFields["Focus (minutes)"], with: "40")
+        replaceText(in: app.textFields["Break (minutes)"], with: "31")
+        form.buttons["Save"].tap()
+        XCTAssertTrue(app.staticTexts["Break length must be between 1 and 30 minutes."].waitForExistence(timeout: 3))
+
+        replaceText(in: app.textFields["Break (minutes)"], with: "8")
+        form.buttons["Save"].tap()
+        XCTAssertTrue(form.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Length: 40 / 8 min"].waitForExistence(timeout: 3))
+        XCTAssertTrue(element(showing: "40 minutes").exists, "the idle timer shows the new length")
+        snapshot("11-custom-focus-length")
+
+        app.terminate()
+        app.launchArguments = []
+        app.launch()
+        tab("Focus").tap()
+        XCTAssertTrue(app.buttons["Length: 40 / 8 min"].waitForExistence(timeout: 5), "the length survives a full close")
+        app.buttons["Length: 40 / 8 min"].tap()
+        app.buttons["50 min focus, 10 min break"].tap()
+        XCTAssertTrue(app.buttons["Length: 50 / 10 min"].waitForExistence(timeout: 3))
+    }
+
+    // A running block keeps its length: the length menu is only offered while idle.
+    func testLengthMenuIsHiddenWhileTheTimerRuns() {
+        tab("Focus").tap()
+        app.buttons["Start"].tap()
+        XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout: 3))
+        XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Length:'")).firstMatch.exists)
+        app.buttons["Reset"].tap()
+    }
+
+    // Streak: the demo has 3 days in a row ending yesterday; completing a task today makes it 4.
+    func testStreakGrowsWhenATaskIsCompletedToday() {
+        XCTAssertTrue(element(showing: "3 days in a row").waitForExistence(timeout: 5))
+        XCTAssertTrue(element(showing: "Best: 4 days.").exists)
+        XCTAssertTrue(element(showing: "Complete a task today to keep it going.").exists)
+        snapshot("12-streak")
+        app.buttons["Mark done"].firstMatch.tap()
+        XCTAssertTrue(element(showing: "4 days in a row").waitForExistence(timeout: 3))
+    }
+
+    // Empty app: no streak and a hint to start one.
+    func testNoStreakWhenThereAreNoCompletedTasks() {
+        tab("Insights").tap()
+        app.buttons["Settings"].tap()
+        app.buttons["Delete all data"].tap()
+        app.buttons["Delete everything"].tap()
+        app.buttons["Done"].tap()
+        tab("Today").tap()
+        XCTAssertTrue(element(showing: "No streak yet").waitForExistence(timeout: 5))
+        XCTAssertTrue(element(showing: "Complete a task today to start a streak.").exists)
+    }
+
     // Action 1: ticking a task updates the goal progress.
     func testMarkingATaskDoneUpdatesGoal() {
         XCTAssertTrue(app.staticTexts["0 of 3 tasks done"].waitForExistence(timeout: 5))
@@ -330,10 +399,16 @@ final class DemoPathUITests: XCTestCase {
         app.tabBars.buttons[name]
     }
 
-    /// The timer lives in UserDefaults, which seeding does not clear, so a previous run may have left it running.
-    private func resetTimerIfNeeded() {
+    /// The timer and its length live in UserDefaults, which seeding does not clear, so a previous run may have
+    /// left it running or on another length.
+    private func resetFocusDefaults() {
         tab("Focus").tap()
         if app.buttons["Reset"].waitForExistence(timeout: 2) { app.buttons["Reset"].tap() }
+        let lengthMenu = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Length:'")).firstMatch
+        if lengthMenu.waitForExistence(timeout: 2), !lengthMenu.label.contains("25 / 5") {
+            lengthMenu.tap()
+            app.buttons["25 min focus, 5 min break"].tap()
+        }
     }
 
     private func snapshot(_ name: String) {

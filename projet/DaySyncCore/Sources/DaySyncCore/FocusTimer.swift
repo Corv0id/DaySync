@@ -16,6 +16,24 @@ public struct FocusConfig: Codable, Equatable, Sendable {
 
     public static let standard = FocusConfig()
     public static let demo = FocusConfig(focus: 60, shortBreak: 20, longBreak: 40, longBreakEvery: 4)
+    /// A longer preset: 50 minutes of focus, 10 minute breaks, 30 minute long break.
+    public static let deepWork = FocusConfig(focus: 50 * 60, shortBreak: 10 * 60, longBreak: 30 * 60)
+
+    public static let focusMinutesRange = 5...120
+    public static let breakMinutesRange = 1...30
+
+    /// A user-chosen length. The long break is three short breaks, every 4th block.
+    /// Checks the focus length first, like TaskValidator checks the title first.
+    public static func custom(focusMinutes: Int, breakMinutes: Int) throws -> FocusConfig {
+        guard focusMinutesRange.contains(focusMinutes) else {
+            throw ValidationError.focusLengthOutOfRange(min: focusMinutesRange.lowerBound, max: focusMinutesRange.upperBound)
+        }
+        guard breakMinutesRange.contains(breakMinutes) else {
+            throw ValidationError.breakLengthOutOfRange(min: breakMinutesRange.lowerBound, max: breakMinutesRange.upperBound)
+        }
+        return FocusConfig(focus: TimeInterval(focusMinutes * 60), shortBreak: TimeInterval(breakMinutes * 60),
+                           longBreak: TimeInterval(breakMinutes * 3 * 60))
+    }
 }
 
 public enum FocusPhase: String, Codable, Sendable { case focus, shortBreak, longBreak }

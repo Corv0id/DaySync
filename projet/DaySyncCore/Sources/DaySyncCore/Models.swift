@@ -89,6 +89,8 @@ public enum ValidationError: Error, Equatable, Sendable {
     case sleepInFuture
     case duplicateNight
     case goalOutOfRange(min: Int, max: Int)
+    case focusLengthOutOfRange(min: Int, max: Int)
+    case breakLengthOutOfRange(min: Int, max: Int)
 
     /// The text shown under the form field. Views never build error text themselves.
     public var message: String {
@@ -111,6 +113,10 @@ public enum ValidationError: Error, Equatable, Sendable {
             "A night ending on this day is already recorded."
         case .goalOutOfRange(let min, let max):
             "Daily goal must be between \(min) and \(max) tasks."
+        case .focusLengthOutOfRange(let min, let max):
+            "Focus length must be between \(min) and \(max) minutes."
+        case .breakLengthOutOfRange(let min, let max):
+            "Break length must be between \(min) and \(max) minutes."
         }
     }
 }

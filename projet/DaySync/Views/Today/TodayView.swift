@@ -45,6 +45,35 @@ struct TodayView: View {
         goals.first { Calendar.current.isDate($0.day, inSameDayAs: selectedDay) }
     }
 
+    /// Days in a row with at least one completed task; the rule lives in the core (Streaks.compute).
+    private var streak: StreakResult {
+        Streaks.compute(tasks: allTasks.map(\.snapshot), today: .now, calendar: .current)
+    }
+
+    private var streakRow: some View {
+        let result = streak
+        let days = result.current == 1 ? "1 day" : "\(result.current) days"
+        return HStack(alignment: .top, spacing: 8) {
+            Image(systemName: "flame.fill")
+                .foregroundStyle(.orange)
+                .accessibilityHidden(true)   // decorative: the words say it all
+            VStack(alignment: .leading, spacing: 2) {
+                Text(result.current == 0 ? "No streak yet" : "\(days) in a row")
+                    .font(.headline)
+                Text(streakHint(result))
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private func streakHint(_ result: StreakResult) -> String {
+        let best = result.best == 0 ? "" : " Best: \(result.best) \(result.best == 1 ? "day" : "days")."
+        if result.doneToday { return best.isEmpty ? "Keep it going tomorrow." : best.trimmingCharacters(in: .whitespaces) }
+        return (result.current == 0 ? "Complete a task today to start a streak." : "Complete a task today to keep it going.") + best
+    }
+
     private var doneCount: Int {
         dayTasks.filter(\.isDone).count
     }
@@ -62,6 +91,8 @@ struct TodayView: View {
                     Text("No daily goal set")
                         .foregroundStyle(.secondary)
                 }
+
+                streakRow
             }
 
             if orderedTasks.isEmpty {
