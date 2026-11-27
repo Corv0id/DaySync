@@ -64,7 +64,7 @@ Then run (replace `iPhone 17` with a name from the list):
 xcodebuild test -project projet/DaySync.xcodeproj -scheme DaySync \
   -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
-Expected: `** TEST SUCCEEDED **`, 10 tests: 5 unit tests (including TC6) and 5 UI tests that tap through the app (about 2 minutes; the simulator window opens). To run only the unit tests, add `-only-testing:DaySyncTests`.
+Expected: `** TEST SUCCEEDED **`, 12 tests: 5 unit tests (including TC6) and 7 UI tests that tap through the app (about 3 minutes; the simulator window opens). To run only the unit tests, add `-only-testing:DaySyncTests`.
 
 ## 4. Run the app
 1. `open projet/DaySync.xcodeproj`
@@ -102,7 +102,7 @@ The demo data is built so that Insights recommends **"Plan deep work in the morn
 
 TC1-TC5 run with command 1, TC6 with command 3.
 
-Command 3 also runs `DemoPathUITests` (5 UI tests): validation errors in the task form, task detail → focus hand-off, pausing the timer then closing and relaunching the app, the recommendation detail, the sleep score, and rotation. All test data is fixed (UTC calendar, fixed dates), so results are the same on any machine. The core package also has 76 extra tests (every validation rule, timer transition and recommendation rule).
+Command 3 also runs `DemoPathUITests` (7 UI tests): validation errors in the task form, ticking a task updates the goal, logging a night, task detail → focus hand-off, pausing the timer then closing and relaunching the app, the recommendation detail, the sleep score, and rotation. All test data is fixed (UTC calendar, fixed dates), so results are the same on any machine. The core package also has 76 extra tests (every validation rule, timer transition and recommendation rule).
 
 ## Limitations
 - iPhone only; no iPad layout, no widgets, no sync between devices.
