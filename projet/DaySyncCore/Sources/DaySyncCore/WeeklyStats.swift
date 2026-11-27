@@ -24,6 +24,11 @@ public struct WeeklySummary: Equatable, Sendable {
 }
 
 public enum WeeklyStats {
+    /// Position of `date` in a Monday-first week: Monday = 0 ... Sunday = 6 (Calendar's weekday is Sunday = 1).
+    public static func dayIndex(of date: Date, calendar: Calendar) -> Int {
+        (calendar.component(.weekday, from: date) + 5) % 7
+    }
+
     /// Week = Monday 00:00 ... next Monday 00:00 containing `reference`.
     public static func compute(tasks: [TaskSnapshot], sessions: [FocusSnapshot], sleep: [SleepRecord],
                                reference: Date, calendar: Calendar) -> WeeklySummary {

@@ -3,6 +3,8 @@ import SwiftUI
 /// Seven plain SwiftUI bars, Monday first (no charts library).
 struct WeeklyBarsView: View {
     let minutesByDay: [Int]
+    /// Monday-first index of today when today is in this week, so its day letter can be highlighted.
+    var todayIndex: Int? = nil
 
     private let dayLetters = ["M", "T", "W", "T", "F", "S", "S"]
     private let maxBarHeight: CGFloat = 120
@@ -21,12 +23,13 @@ struct WeeklyBarsView: View {
                         .fill(minutes > 0 ? Color.accentColor : Color.secondary.opacity(0.3))
                         .frame(height: max(4, maxBarHeight * CGFloat(minutes) / CGFloat(peak)))
                     Text(index < dayLetters.count ? dayLetters[index] : "")
-                        .font(.caption)
+                        .font(index == todayIndex ? .caption.bold() : .caption)
+                        .foregroundStyle(index == todayIndex ? Color.accentColor : Color.primary)
                         .lineLimit(1)
                 }
                 .frame(maxWidth: .infinity)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(dayName(index)): \(minutes) minutes of focus")
+                .accessibilityLabel("\(dayName(index))\(index == todayIndex ? ", today" : ""): \(minutes) minutes of focus")
             }
         }
         .frame(minHeight: maxBarHeight + 44)
@@ -41,6 +44,6 @@ struct WeeklyBarsView: View {
 }
 
 #Preview {
-    WeeklyBarsView(minutesByDay: [50, 75, 0, 25, 100, 0, 30])
+    WeeklyBarsView(minutesByDay: [50, 75, 0, 25, 100, 0, 30], todayIndex: 4)
         .padding()
 }

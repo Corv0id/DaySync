@@ -257,7 +257,9 @@ final class DemoPathUITests: XCTestCase {
         XCTAssertTrue(timer.waitForExistence(timeout: 5))
         XCTAssertTrue((timer.value as? String ?? "").contains("minute"), "the timer value is spoken in words")
         tab("Insights").tap()
-        XCTAssertTrue(element(showing: "Monday:").waitForExistence(timeout: 5), "bars are named by weekday")
+        XCTAssertTrue(element(showing: "Monday").waitForExistence(timeout: 5), "bars are named by weekday")
+        XCTAssertTrue(element(showing: ", today:").exists, "today's bar is announced as today")
+        XCTAssertTrue(element(showing: "This week · ").exists, "the header shows the dates of the week")
     }
 
     // Apple's automatic accessibility audit on every tab: tap-target size, missing descriptions, traits, clipped text.

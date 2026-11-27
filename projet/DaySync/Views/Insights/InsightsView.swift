@@ -34,14 +34,15 @@ struct InsightsView: View {
                 }
                 .accessibilityElement(children: .combine)
             } header: {
-                Text("This week (Monday to Sunday)")
+                Text("This week · \(weekRange(from: summary.weekStart))")
             } footer: {
                 // Explains why this score can differ from the Sleep tab (e.g. 74 here, 79 there).
                 Text("Sleep figures use this week's nights only. The Sleep tab scores your last 7 nights.")
             }
 
             Section("Focus minutes per day") {
-                WeeklyBarsView(minutesByDay: summary.focusMinutesByDay)
+                WeeklyBarsView(minutesByDay: summary.focusMinutesByDay,
+                               todayIndex: WeeklyStats.dayIndex(of: now, calendar: .current))
             }
 
             Section("Recommendations") {
@@ -73,6 +74,13 @@ struct InsightsView: View {
             SettingsView()
         }
     }
+}
+
+/// "23 Nov – 29 Nov": Monday to Sunday of the shown week.
+private func weekRange(from weekStart: Date) -> String {
+    let sunday = Calendar.current.date(byAdding: .day, value: 6, to: weekStart) ?? weekStart
+    let style = Date.FormatStyle.dateTime.day().month(.abbreviated)
+    return "\(weekStart.formatted(style)) – \(sunday.formatted(style))"
 }
 
 #Preview {

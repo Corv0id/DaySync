@@ -25,6 +25,12 @@ struct WeeklyStatsTests {
         SleepRecord(bedtime: bed, wakeTime: wake)
     }
 
+    @Test func dayIndexIsMondayFirst() {
+        #expect(WeeklyStats.dayIndex(of: date(2026, 11, 16), calendar: calendar) == 0)   // Monday
+        #expect(WeeklyStats.dayIndex(of: date(2026, 11, 20), calendar: calendar) == 4)   // Friday
+        #expect(WeeklyStats.dayIndex(of: date(2026, 11, 22, 23, 0), calendar: calendar) == 6)  // Sunday
+    }
+
     @Test func weekStartsOnMonday() {
         let friday = WeeklyStats.compute(tasks: [], sessions: [], sleep: [],
                                          reference: date(2026, 11, 20, 12, 0), calendar: calendar)
