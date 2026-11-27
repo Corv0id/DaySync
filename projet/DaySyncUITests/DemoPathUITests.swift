@@ -200,6 +200,18 @@ final class DemoPathUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Revise algorithms"].waitForNonExistence(timeout: 3))
     }
 
+    // Editing a night: tapping a row opens it prefilled; saving it unchanged is not a duplicate of itself.
+    func testEditingANightSavesWithoutDuplicateError() {
+        tab("Sleep").tap()
+        let firstNight = app.buttons.matching(NSPredicate(format: "label CONTAINS 'bedtime'")).firstMatch
+        XCTAssertTrue(firstNight.waitForExistence(timeout: 5))
+        firstNight.tap()
+        let form = app.navigationBars["Edit night"]
+        XCTAssertTrue(form.waitForExistence(timeout: 5))
+        form.buttons["Save"].tap()
+        XCTAssertTrue(form.waitForNonExistence(timeout: 5), "an unchanged night must save")
+    }
+
     // Action 1: ticking a task updates the goal progress.
     func testMarkingATaskDoneUpdatesGoal() {
         XCTAssertTrue(app.staticTexts["0 of 3 tasks done"].waitForExistence(timeout: 5))

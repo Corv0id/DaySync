@@ -6,6 +6,7 @@ struct SleepView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \SleepEntry.wakeTime, order: .reverse) private var nights: [SleepEntry]
     @State private var showAddNight = false
+    @State private var editingNight: SleepEntry?
     @State private var importMessage: String?
     @State private var importError: String?
     @State private var isImporting = false
@@ -44,7 +45,14 @@ struct SleepView: View {
             } else {
                 Section("Nights") {
                     ForEach(nights) { night in
-                        nightRow(night)
+                        Button {
+                            editingNight = night
+                        } label: {
+                            nightRow(night)
+                                .contentShape(Rectangle())   // the whole row is tappable, including the empty middle
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityHint("Edit this night")
                     }
                     .onDelete { offsets in
                         for index in offsets { modelContext.delete(nights[index]) }
@@ -62,6 +70,9 @@ struct SleepView: View {
         }
         .sheet(isPresented: $showAddNight) {
             SleepFormView()
+        }
+        .sheet(item: $editingNight) { night in
+            SleepFormView(entry: night)
         }
     }
 

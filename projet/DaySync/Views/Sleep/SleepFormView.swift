@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 import DaySyncCore
 
-/// Logs one night. All checks are done by SleepValidator; errors keep the sheet open (M5).
+/// Logs a new night or edits a saved one. All checks are done by SleepValidator; errors keep the sheet open (M5).
 struct SleepFormView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
@@ -11,8 +11,11 @@ struct SleepFormView: View {
     @State private var bedtime: Date
     @State private var wakeTime: Date
     @State private var errorMessage: String?
+    /// nil = add mode; otherwise the night being edited.
+    private let entry: SleepEntry?
 
-    init(now: Date = .now) {
+    init(entry: SleepEntry? = nil, now: Date = .now) {
+        self.entry = entry
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: now)
         let yesterday = calendar.date(byAdding: .day, value: -1, to: today) ?? today
@@ -20,6 +23,10 @@ struct SleepFormView: View {
         // Before 07:00 the default would be in the future and always rejected, so use the current time instead.
         let sevenAM = calendar.date(bySettingHour: 7, minute: 0, second: 0, of: today) ?? today
         _wakeTime = State(initialValue: min(sevenAM, now))
+        if let entry {
+            _bedtime = State(initialValue: entry.bedtime)
+            _wakeTime = State(initialValue: entry.wakeTime)
+        }
     }
 
     var body: some View {
@@ -37,7 +44,7 @@ struct SleepFormView: View {
                     }
                 }
             }
-            .navigationTitle("Log a night")
+            .navigationTitle(entry == nil ? "Log a night" : "Edit night")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -52,11 +59,17 @@ struct SleepFormView: View {
 
     private func save() {
         let calendar = Calendar.current
-        let existingWakeDays = nights.map { calendar.startOfDay(for: $0.wakeTime) }
+        // When editing, the night's own wake day is not a duplicate of itself.
+        let existingWakeDays = nights.filter { $0.id != entry?.id }.map { calendar.startOfDay(for: $0.wakeTime) }
         do {
             let record = try SleepValidator.validate(bedtime: bedtime, wakeTime: wakeTime, now: .now,
                                                      existingWakeDays: existingWakeDays, calendar: calendar)
-            modelContext.insert(SleepEntry(bedtime: record.bedtime, wakeTime: record.wakeTime))
+            if let entry {
+                entry.bedtime = record.bedtime
+                entry.wakeTime = record.wakeTime
+            } else {
+                modelContext.insert(SleepEntry(bedtime: record.bedtime, wakeTime: record.wakeTime))
+            }
             dismiss()
         } catch let error as ValidationError {
             errorMessage = error.message
