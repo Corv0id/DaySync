@@ -166,6 +166,28 @@ final class DemoPathUITests: XCTestCase {
         snapshot("08-reminder-denied")
     }
 
+    // Optional Health import with fictional data (-mockHealthData): imports, then skips duplicates on a second run.
+    func testHealthImportWithMockData() {
+        app.terminate()
+        app.launchArguments = ["-seedDemoData", "-mockHealthData"]
+        app.launch()
+        tab("Insights").tap()
+        app.buttons["Settings"].tap()
+        app.buttons["Delete all data"].tap()
+        app.buttons["Delete everything"].tap()
+        app.buttons["Done"].tap()
+
+        tab("Sleep").tap()
+        let importButton = app.buttons["Import from Apple Health"]
+        XCTAssertTrue(importButton.waitForExistence(timeout: 5))
+        importButton.tap()
+        XCTAssertTrue(app.staticTexts["Imported 3 nights (1 skipped)."].waitForExistence(timeout: 5))
+        XCTAssertTrue(element(showing: "regular").waitForExistence(timeout: 3), "3 nights are enough for a score")
+        snapshot("09-health-import")
+        importButton.tap()
+        XCTAssertTrue(app.staticTexts["Imported 0 nights (4 skipped)."].waitForExistence(timeout: 5))
+    }
+
     // Action 1: ticking a task updates the goal progress.
     func testMarkingATaskDoneUpdatesGoal() {
         XCTAssertTrue(app.staticTexts["0 of 3 tasks done"].waitForExistence(timeout: 5))

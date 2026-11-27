@@ -6,12 +6,36 @@ struct SleepView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \SleepEntry.wakeTime, order: .reverse) private var nights: [SleepEntry]
     @State private var showAddNight = false
+    @State private var importMessage: String?
+    @State private var importError: String?
+    @State private var isImporting = false
+    private let healthSource = HealthSleepSources.make()
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         List {
             Section("Regularity (last 7 nights)") {
                 regularityCard
+            }
+
+            if healthSource.isAvailable {
+                Section {
+                    Button {
+                        Task { await importFromHealth() }
+                    } label: {
+                        Text("Import from Apple Health")
+                    }
+                    .disabled(isImporting)
+                    if let importMessage {
+                        Text(importMessage)
+                            .foregroundStyle(.secondary)
+                    }
+                    if let importError {
+                        FormErrorView(message: importError)
+                    }
+                } footer: {
+                    Text("Optional and read-only. Manual entry always works.")
+                }
             }
 
             if nights.isEmpty {
@@ -91,6 +115,19 @@ struct SleepView: View {
         let bed = night.bedtime.formatted(date: .omitted, time: .shortened)
         let wake = night.wakeTime.formatted(date: .omitted, time: .shortened)
         return "\(date): bedtime \(bed), wake-up \(wake), " + String(format: "%.1f hours", SleepMath.durationHours(night.record))
+    }
+
+    private func importFromHealth() async {
+        isImporting = true
+        defer { isImporting = false }
+        do {
+            let result = try await SleepImporter.importNights(from: healthSource, into: modelContext, existing: nights)
+            importMessage = SleepImporter.message(for: result)
+            importError = nil
+        } catch {
+            importMessage = nil
+            importError = "Apple Health could not be read. You can add nights manually."
+        }
     }
 
     private static func clock(minutesAfterMidnight: Double) -> String {
