@@ -18,11 +18,19 @@
 			remoteGlobalIDString = D5000000000000000000A001;
 			remoteInfo = DaySync;
 		};
+		D5000000000000000000E002 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D50000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D5000000000000000000A001;
+			remoteInfo = DaySync;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		D5000000000000000000F001 /* DaySync.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DaySync.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D5000000000000000000F002 /* DaySyncTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DaySyncTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D5000000000000000000F003 /* DaySyncUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DaySyncUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -34,6 +42,11 @@
 		D50000000000000000001002 /* DaySyncTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = DaySyncTests;
+			sourceTree = "<group>";
+		};
+		D50000000000000000001003 /* DaySyncUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DaySyncUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -54,6 +67,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		D50000000000000000002003 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -62,6 +82,7 @@
 			children = (
 				D50000000000000000001001 /* DaySync */,
 				D50000000000000000001002 /* DaySyncTests */,
+				D50000000000000000001003 /* DaySyncUITests */,
 				D50000000000000000003002 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -71,6 +92,7 @@
 			children = (
 				D5000000000000000000F001 /* DaySync.app */,
 				D5000000000000000000F002 /* DaySyncTests.xctest */,
+				D5000000000000000000F003 /* DaySyncUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -124,6 +146,29 @@
 			productReference = D5000000000000000000F002 /* DaySyncTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		D5000000000000000000A003 /* DaySyncUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D50000000000000000007004 /* Build configuration list for PBXNativeTarget "DaySyncUITests" */;
+			buildPhases = (
+				D50000000000000000004003 /* Sources */,
+				D50000000000000000002003 /* Frameworks */,
+				D50000000000000000005003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D50000000000000000006002 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				D50000000000000000001003 /* DaySyncUITests */,
+			);
+			name = DaySyncUITests;
+			packageProductDependencies = (
+			);
+			productName = DaySyncUITests;
+			productReference = D5000000000000000000F003 /* DaySyncUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -138,6 +183,10 @@
 						CreatedOnToolsVersion = 27.2;
 					};
 					D5000000000000000000A002 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = D5000000000000000000A001;
+					};
+					D5000000000000000000A003 = {
 						CreatedOnToolsVersion = 27.2;
 						TestTargetID = D5000000000000000000A001;
 					};
@@ -162,6 +211,7 @@
 			targets = (
 				D5000000000000000000A001 /* DaySync */,
 				D5000000000000000000A002 /* DaySyncTests */,
+				D5000000000000000000A003 /* DaySyncUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -175,6 +225,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		D50000000000000000005002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D50000000000000000005003 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -198,6 +255,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		D50000000000000000004003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -205,6 +269,11 @@
 			isa = PBXTargetDependency;
 			target = D5000000000000000000A001 /* DaySync */;
 			targetProxy = D5000000000000000000E001 /* PBXContainerItemProxy */;
+		};
+		D50000000000000000006002 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D5000000000000000000A001 /* DaySync */;
+			targetProxy = D5000000000000000000E002 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -342,6 +411,38 @@
 			};
 			name = Release;
 		};
+		D50000000000000000008007 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = tn.issatso.daysync.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = DaySync;
+			};
+			name = Debug;
+		};
+		D50000000000000000008008 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = tn.issatso.daysync.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = DaySync;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -368,6 +469,15 @@
 			buildConfigurations = (
 				D50000000000000000008005 /* Debug */,
 				D50000000000000000008006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D50000000000000000007004 /* Build configuration list for PBXNativeTarget "DaySyncUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D50000000000000000008007 /* Debug */,
+				D50000000000000000008008 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

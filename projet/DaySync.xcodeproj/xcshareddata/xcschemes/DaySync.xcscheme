@@ -39,6 +39,17 @@
                ReferencedContainer = "container:DaySync.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "D5000000000000000000A003"
+               BuildableName = "DaySyncUITests.xctest"
+               BlueprintName = "DaySyncUITests"
+               ReferencedContainer = "container:DaySync.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction

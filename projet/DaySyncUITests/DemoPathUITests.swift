@@ -1,0 +1,115 @@
+import XCTest
+
+/// Automated version of the demo path (docs/screens.md) and of the manual scenarios MS1-MS4.
+/// Each test starts from the deterministic demo data (`-seedDemoData`) and saves screenshots as attachments.
+final class DemoPathUITests: XCTestCase {
+    private var app: XCUIApplication!
+
+    override func setUp() {
+        continueAfterFailure = false
+        app = XCUIApplication()
+        app.launchArguments = ["-seedDemoData"]
+        app.launch()
+        resetTimerIfNeeded()
+        tab("Today").tap()
+    }
+
+    // MS2 / M5: empty and duplicate titles are rejected with a visible message; a valid task is added.
+    func testAddTaskShowsValidationErrorsThenSaves() {
+        app.buttons["Add task"].tap()
+        let form = app.navigationBars["New task"]
+        XCTAssertTrue(form.waitForExistence(timeout: 5))
+
+        form.buttons["Save"].tap()
+        XCTAssertTrue(app.staticTexts["Title can't be empty."].waitForExistence(timeout: 3))
+        XCTAssertTrue(form.exists, "the sheet must stay open after an error")
+        snapshot("02-empty-title-error")
+
+        let title = app.textFields["Title"]
+        title.tap()
+        title.typeText("Gym")
+        form.buttons["Save"].tap()
+        XCTAssertTrue(app.staticTexts["A task with this title already exists on this day."].waitForExistence(timeout: 3))
+
+        title.tap()
+        title.typeText(" session")
+        app.buttons["High"].tap()
+        form.buttons["Save"].tap()
+        XCTAssertTrue(app.staticTexts["Gym session"].waitForExistence(timeout: 5))
+        XCTAssertFalse(form.exists)
+        snapshot("01-today")
+    }
+
+    // MS4 + MS3: detail → "Focus on this task" → timer paused → full close → relaunch keeps task and timer.
+    func testFocusHandoffAndTimerSurviveRelaunch() {
+        app.staticTexts["Revise algorithms"].tap()
+        XCTAssertTrue(app.buttons["Focus on this task"].waitForExistence(timeout: 5))
+        app.buttons["Focus on this task"].tap()
+
+        XCTAssertTrue(app.navigationBars["Focus"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Revise algorithms"].exists, "the focus tab shows the task from the detail screen")
+        app.buttons["Start"].tap()
+        XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout: 3))
+        app.buttons["Pause"].tap()
+        XCTAssertTrue(app.staticTexts["Focus (paused)"].waitForExistence(timeout: 3))
+        snapshot("03-focus-paused")
+
+        app.terminate()
+        app.launchArguments = []
+        app.launch()
+
+        XCTAssertTrue(app.staticTexts["Revise algorithms"].waitForExistence(timeout: 5), "saved tasks survive a full close")
+        tab("Focus").tap()
+        XCTAssertTrue(app.staticTexts["Focus (paused)"].waitForExistence(timeout: 5), "the paused timer is restored")
+        XCTAssertTrue(app.buttons["Resume"].exists)
+        XCTAssertTrue(app.staticTexts["Revise algorithms"].exists, "the task link is restored")
+        app.buttons["Reset"].tap()
+    }
+
+    // Action 4 + M2: a recommendation is passed to its detail screen, which shows the reason.
+    func testInsightsRecommendationDetail() {
+        tab("Insights").tap()
+        let recommendation = app.staticTexts["Plan deep work in the morning"]
+        XCTAssertTrue(recommendation.waitForExistence(timeout: 5))
+        snapshot("04-insights")
+        recommendation.tap()
+        XCTAssertTrue(app.staticTexts["Why you see this"].waitForExistence(timeout: 5) ||
+                      app.staticTexts["WHY YOU SEE THIS"].exists)
+        snapshot("05-recommendation-detail")
+    }
+
+    // Action 2: the sleep tab shows the regularity score from the demo nights.
+    func testSleepShowsRegularity() {
+        tab("Sleep").tap()
+        XCTAssertTrue(app.staticTexts["Fairly regular"].waitForExistence(timeout: 5) ||
+                      app.staticTexts["Very regular"].exists)
+        snapshot("06-sleep")
+    }
+
+    // M6/M7: rotation keeps the list and the selected tab.
+    func testRotationKeepsScreen() {
+        tab("Sleep").tap()
+        XCUIDevice.shared.orientation = .landscapeLeft
+        XCTAssertTrue(app.navigationBars["Sleep"].waitForExistence(timeout: 5))
+        snapshot("07-sleep-landscape")
+        XCUIDevice.shared.orientation = .portrait
+        XCTAssertTrue(app.navigationBars["Sleep"].waitForExistence(timeout: 5))
+    }
+
+    private func tab(_ name: String) -> XCUIElement {
+        app.tabBars.buttons[name]
+    }
+
+    /// The timer lives in UserDefaults, which seeding does not clear, so a previous run may have left it running.
+    private func resetTimerIfNeeded() {
+        tab("Focus").tap()
+        if app.buttons["Reset"].waitForExistence(timeout: 2) { app.buttons["Reset"].tap() }
+    }
+
+    private func snapshot(_ name: String) {
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+}

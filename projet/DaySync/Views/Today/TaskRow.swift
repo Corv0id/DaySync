@@ -23,17 +23,10 @@ struct TaskRow: View {
                     .strikethrough(task.isDone)
                     .foregroundStyle(task.isDone ? .secondary : .primary)
 
-                HStack(spacing: 8) {
-                    Text(priorityLabel)
-                        .foregroundStyle(priorityColor)
-                    Text("\(task.durationMinutes) min")
-                        .foregroundStyle(.secondary)
-                    if let start = task.scheduledStart {
-                        Text(start.formatted(date: .omitted, time: .shortened))
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                .font(.caption)
+                // One Text, so large Dynamic Type wraps it like a sentence instead of splitting words.
+                (Text(priorityLabel).foregroundStyle(priorityColor)
+                    + Text(detailsLabel).foregroundStyle(.secondary))
+                    .font(.caption)
             }
         }
     }
@@ -44,6 +37,14 @@ struct TaskRow: View {
         case .medium: "Medium"
         case .low: "Low"
         }
+    }
+
+    private var detailsLabel: String {
+        var details = " · \(task.durationMinutes) min"
+        if let start = task.scheduledStart {
+            details += " · " + start.formatted(date: .omitted, time: .shortened)
+        }
+        return details
     }
 
     private var priorityColor: Color {
