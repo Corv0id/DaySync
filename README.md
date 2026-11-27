@@ -17,7 +17,7 @@ ISSAT Sousse mobile mini-project, Adouni Mohamed Ali, group 3. There is no accou
 | Persistence | SwiftData (on-disk store) + `UserDefaults` (running timer as JSON) |
 | Tests | Swift Testing (`import Testing`) |
 | Minimum iOS | 17.0, iPhone only (portrait and landscape) |
-| Built and tested with | Xcode 27.2 (iOS 27.2 SDK) on macOS 26 |
+| Built and tested with | Xcode 27.2 (iOS 27.2 SDK) on macOS 26, iPhone 17 simulator (iOS 27.2) |
 | Third-party dependencies | None |
 
 ## Project layout
@@ -29,7 +29,8 @@ projet/
 │   ├── Models/               SwiftData @Model classes (TaskItem, SleepEntry, FocusSession, DailyGoal)
 │   ├── Services/             DemoSeeder, FocusTimerStore
 │   └── Views/                Today/, Sleep/, Focus/, Insights/, Settings/
-├── DaySyncTests/             App tests (snapshot mapping, TC6 persistence)
+├── DaySyncTests/             App unit tests (snapshot mapping, TC6 persistence, timer store)
+├── DaySyncUITests/           UI tests that drive the app through the demo path (XCUITest)
 └── DaySyncCore/              Swift package: pure business logic + tests (no UI, no SwiftData)
 ```
 
@@ -61,9 +62,9 @@ xcrun simctl list devices available | grep iPhone
 Then run (replace `iPhone 17` with a name from the list):
 ```bash
 xcodebuild test -project projet/DaySync.xcodeproj -scheme DaySync \
-  -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:DaySyncTests
+  -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
-Expected: `** TEST SUCCEEDED **` (includes TC6).
+Expected: `** TEST SUCCEEDED **`, 10 tests: 5 unit tests (including TC6) and 5 UI tests that tap through the app (about 2 minutes; the simulator window opens). To run only the unit tests, add `-only-testing:DaySyncTests`.
 
 ## 4. Run the app
 1. `open projet/DaySync.xcodeproj`
@@ -99,7 +100,9 @@ The demo data is built so that Insights recommends **"Plan deep work in the morn
 | TC5 | State | `FocusTimerTests.snapshotRestoreKeepsRemainingTime` | paused timer saved as JSON and restored keeps its 15 min remaining |
 | TC6 | State / persistence | `PersistenceTests.taskSurvivesContainerReload` (app) | a saved task is still there after the store is closed and reopened |
 
-TC1-TC5 run with command 1, TC6 with command 3. All test data is fixed (UTC calendar, fixed dates), so results are the same on any machine. The core package also has 76 extra tests (every validation rule, timer transition and recommendation rule).
+TC1-TC5 run with command 1, TC6 with command 3.
+
+Command 3 also runs `DemoPathUITests` (5 UI tests): validation errors in the task form, task detail → focus hand-off, pausing the timer then closing and relaunching the app, the recommendation detail, the sleep score, and rotation. All test data is fixed (UTC calendar, fixed dates), so results are the same on any machine. The core package also has 76 extra tests (every validation rule, timer transition and recommendation rule).
 
 ## Limitations
 - iPhone only; no iPad layout, no widgets, no sync between devices.
