@@ -2,10 +2,11 @@ import XCTest
 
 /// Automated version of the demo path (docs/screens.md) and of the manual scenarios MS1-MS4.
 /// Each test starts from the deterministic demo data (`-seedDemoData`) and saves screenshots as attachments.
+@MainActor
 final class DemoPathUITests: XCTestCase {
     private var app: XCUIApplication!
 
-    override func setUp() {
+    override func setUp() async throws {
         continueAfterFailure = false
         app = XCUIApplication()
         app.launchArguments = ["-seedDemoData"]
