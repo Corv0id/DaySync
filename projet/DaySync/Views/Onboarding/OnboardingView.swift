@@ -11,9 +11,9 @@ struct OnboardingView: View {
             VStack(alignment: .leading, spacing: 20) {
                 Text("Welcome to DaySync")
                     .font(.largeTitle.bold())
-                Label("Today: plan tasks with a priority, a time slot and a daily goal.", systemImage: "checklist")
+                Label("Today: plan tasks with a priority, a time slot and a daily goal, and keep your streak going.", systemImage: "checklist")
                 Label("Sleep: log your nights and see how regular they are.", systemImage: "bed.double")
-                Label("Focus: 25-minute focus blocks with breaks, even if you close the app.", systemImage: "timer")
+                Label("Focus: focus blocks with breaks (25 minutes or your own length), even if you close the app.", systemImage: "timer")
                 Label("Insights: your week and tips based on your own data.", systemImage: "chart.bar")
                 Text("Everything stays on this iPhone. No account needed.")
                     .foregroundStyle(.secondary)
