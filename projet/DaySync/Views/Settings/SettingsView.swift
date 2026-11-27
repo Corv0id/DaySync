@@ -41,8 +41,7 @@ struct SettingsView: View {
             }
             .safeAreaInset(edge: .bottom) {
                 if let error {
-                    Text(error)
-                        .foregroundStyle(.red)
+                    FormErrorView(message: error)
                         .padding()
                 }
             }

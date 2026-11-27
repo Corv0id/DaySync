@@ -21,13 +21,23 @@ struct InsightsView: View {
                                 now: now, calendar: .current))
 
         List {
-            Section("This week") {
+            Section {
                 LabeledContent("Tasks done", value: "\(summary.tasksCompleted) of \(summary.tasksPlanned)")
                 LabeledContent("Completion", value: summary.completionRate.formatted(.percent.precision(.fractionLength(0))))
                 LabeledContent("Focus time", value: "\(summary.focusMinutes) min")
-                LabeledContent("Average sleep (this week)", value: summary.averageSleepHours.map { String(format: "%.1f h", $0) } ?? "No nights yet")
-                // This week's nights only; the Sleep tab scores the last 7 nights, so the two numbers can differ.
-                LabeledContent("Sleep regularity (this week)", value: summary.regularity.map { "\($0.score)/100 · \($0.label)" } ?? "Needs 3 nights this week")
+                LabeledContent("Average sleep", value: summary.averageSleepHours.map { String(format: "%.1f h", $0) } ?? "No nights yet")
+                // Two lines: the long value would otherwise squeeze the label at large text sizes.
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Sleep regularity")
+                    Text(summary.regularity.map { "\($0.score)/100 · \($0.label)" } ?? "Needs 3 nights")
+                        .foregroundStyle(.secondary)
+                }
+                .accessibilityElement(children: .combine)
+            } header: {
+                Text("This week (Monday to Sunday)")
+            } footer: {
+                // Explains why this score can differ from the Sleep tab (e.g. 74 here, 79 there).
+                Text("Sleep figures use this week's nights only. The Sleep tab scores your last 7 nights.")
             }
 
             Section("Focus minutes per day") {

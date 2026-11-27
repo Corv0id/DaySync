@@ -33,7 +33,7 @@ struct GoalEditorView: View {
 
                 if let errorMessage {
                     Section {
-                        Text(errorMessage).foregroundStyle(.red)
+                        FormErrorView(message: errorMessage)
                     }
                 }
 

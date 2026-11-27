@@ -6,6 +6,7 @@ struct SleepView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \SleepEntry.wakeTime, order: .reverse) private var nights: [SleepEntry]
     @State private var showAddNight = false
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         List {
@@ -43,12 +44,16 @@ struct SleepView: View {
     @ViewBuilder private var regularityCard: some View {
         if let result = SleepRegularity.evaluate(nights.map(\.record), calendar: .current) {
             VStack(alignment: .leading, spacing: 8) {
-                HStack(alignment: .firstTextBaseline) {
+                // Score and label side by side; stacked at accessibility text sizes so the label is not squeezed.
+                let layout = dynamicTypeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+                    : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
+                layout {
                     Text("\(result.score)")
                         .font(.largeTitle.bold())
-                    Text("/ 100")
+                    + Text(" / 100")
                         .foregroundStyle(.secondary)
-                    Spacer()
+                    Spacer(minLength: 0)
                     Text(result.label)
                         .font(.headline)
                 }
@@ -57,6 +62,7 @@ struct SleepView: View {
                 LabeledContent("Average sleep", value: String(format: "%.1f h", result.averageDurationHours))
             }
             .padding(.vertical, 4)
+            .accessibilityElement(children: .combine)
         } else {
             Text("Not enough data: log at least 3 nights to see your regularity score.")
                 .foregroundStyle(.secondary)
@@ -75,6 +81,16 @@ struct SleepView: View {
             .font(.subheadline)
             .foregroundStyle(.secondary)
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(nightAccessibilityLabel(night))
+    }
+
+    /// Read as a sentence instead of "11:20 PM right arrow 7:20 AM".
+    private func nightAccessibilityLabel(_ night: SleepEntry) -> String {
+        let date = night.wakeTime.formatted(.dateTime.weekday(.wide).day().month(.wide))
+        let bed = night.bedtime.formatted(date: .omitted, time: .shortened)
+        let wake = night.wakeTime.formatted(date: .omitted, time: .shortened)
+        return "\(date): bedtime \(bed), wake-up \(wake), " + String(format: "%.1f hours", SleepMath.durationHours(night.record))
     }
 
     private static func clock(minutesAfterMidnight: Double) -> String {

@@ -15,19 +15,28 @@ struct WeeklyBarsView: View {
                     Text("\(minutes)")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
                     RoundedRectangle(cornerRadius: 4)
                         .fill(minutes > 0 ? Color.accentColor : Color.secondary.opacity(0.3))
                         .frame(height: max(4, maxBarHeight * CGFloat(minutes) / CGFloat(peak)))
                     Text(index < dayLetters.count ? dayLetters[index] : "")
                         .font(.caption)
+                        .lineLimit(1)
                 }
                 .frame(maxWidth: .infinity)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Day \(index + 1): \(minutes) minutes")
+                .accessibilityLabel("\(dayName(index)): \(minutes) minutes of focus")
             }
         }
-        .frame(height: maxBarHeight + 44)
+        .frame(minHeight: maxBarHeight + 44)
         .padding(.vertical, 4)
+    }
+
+    /// Monday-first index → full weekday name in the user's language (weekdaySymbols starts on Sunday).
+    private func dayName(_ index: Int) -> String {
+        let symbols = Calendar.current.weekdaySymbols
+        return symbols[(index + 1) % symbols.count]
     }
 }
 

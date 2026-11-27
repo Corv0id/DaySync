@@ -8,6 +8,7 @@ struct FocusView: View {
     @Environment(FocusTimerStore.self) private var store
     @Query private var tasks: [TaskItem]
     @Query private var sessions: [FocusSession]
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     /// The task chosen in TaskDetailView, or the one the running block was started for (kept after a relaunch).
     private var linkedTask: TaskItem? {
@@ -27,10 +28,15 @@ struct FocusView: View {
                     .font(.title2)
                     .foregroundStyle(.secondary)
                 TimelineView(.periodic(from: .now, by: 1)) { context in
-                    Text(Duration.seconds(store.timer.remaining(now: context.date).rounded(.up)),
-                         format: .time(pattern: .minuteSecond))
+                    // Idle shows the length of the next focus block instead of 00:00.
+                    let seconds = store.isIdle ? store.timer.config.focus : store.timer.remaining(now: context.date)
+                    let remaining = Duration.seconds(seconds.rounded(.up))
+                    Text(remaining, format: .time(pattern: .minuteSecond))
                         .font(.largeTitle.monospacedDigit().bold())
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
                         .accessibilityLabel("Time remaining")
+                        .accessibilityValue(remaining.formatted(.units(allowed: [.minutes, .seconds], width: .wide)))
                 }
                 controls
                 VStack(spacing: 4) {
@@ -79,7 +85,9 @@ struct FocusView: View {
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
         } else {
-            HStack(spacing: 12) {
+            // Side by side normally; stacked at accessibility text sizes so no button is truncated.
+            let layout = dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 12)) : AnyLayout(HStackLayout(spacing: 12))
+            layout {
                 if store.isRunning {
                     Button("Pause") { store.send(.pause, in: modelContext) }
                         .buttonStyle(.borderedProminent)

@@ -182,9 +182,31 @@ final class DemoPathUITests: XCTestCase {
     // Action 2: the sleep tab shows the regularity score from the demo nights.
     func testSleepShowsRegularity() {
         tab("Sleep").tap()
-        XCTAssertTrue(app.staticTexts["Fairly regular"].waitForExistence(timeout: 5) ||
-                      app.staticTexts["Very regular"].exists)
+        XCTAssertTrue(element(showing: "regular").waitForExistence(timeout: 5), "score label from the demo nights")
         snapshot("06-sleep")
+    }
+
+    // M6 / accessibility: VoiceOver gets real words for the timer, the goal bar and the weekly bars.
+    func testVoiceOverLabelsDescribeValues() {
+        XCTAssertTrue(app.descendants(matching: .any)["Daily goal progress"].waitForExistence(timeout: 5))
+        tab("Focus").tap()
+        let timer = app.staticTexts["Time remaining"]
+        XCTAssertTrue(timer.waitForExistence(timeout: 5))
+        XCTAssertTrue((timer.value as? String ?? "").contains("minute"), "the timer value is spoken in words")
+        tab("Insights").tap()
+        XCTAssertTrue(element(showing: "Monday:").waitForExistence(timeout: 5), "bars are named by weekday")
+    }
+
+    // Apple's automatic accessibility audit on every tab: tap-target size, missing descriptions, traits, clipped text.
+    // Contrast and Dynamic Type are checked by screenshots instead: the audit measures rows under the translucent
+    // tab bar against the blur and reports Apple's own secondary colours, which iOS darkens with Increase Contrast.
+    func testAccessibilityAuditOnEveryTab() throws {
+        let checks: XCUIAccessibilityAuditType = [.hitRegion, .sufficientElementDescription, .elementDetection, .trait, .textClipped]
+        for name in ["Today", "Sleep", "Focus", "Insights"] {
+            tab(name).tap()
+            XCTAssertTrue(app.navigationBars[name].waitForExistence(timeout: 5))
+            try app.performAccessibilityAudit(for: checks)
+        }
     }
 
     // M6/M7: rotation keeps the list and the selected tab.

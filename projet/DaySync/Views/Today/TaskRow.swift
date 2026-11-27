@@ -16,6 +16,7 @@ struct TaskRow: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(task.isDone ? "Mark not done" : "Mark done")
+            .accessibilityValue(task.title)
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(task.title)
@@ -24,9 +25,11 @@ struct TaskRow: View {
                     .foregroundStyle(task.isDone ? .secondary : .primary)
 
                 // One Text, so large Dynamic Type wraps it like a sentence instead of splitting words.
-                (Text(priorityLabel).foregroundStyle(priorityColor)
-                    + Text(detailsLabel).foregroundStyle(.secondary))
+                // The coloured flag carries the colour; the words stay in the readable secondary colour.
+                (Text(Image(systemName: "flag.fill")).foregroundStyle(priorityColor)
+                    + Text(" " + priorityLabel + detailsLabel).foregroundStyle(.secondary))
                     .font(.caption)
+                    .accessibilityLabel("\(priorityLabel) priority" + detailsLabel.replacingOccurrences(of: " · ", with: ", "))
             }
         }
     }

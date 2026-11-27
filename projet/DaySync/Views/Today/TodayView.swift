@@ -56,6 +56,7 @@ struct TodayView: View {
 
                 if let goal {
                     ProgressView(value: TaskOrdering.goalProgress(doneCount: doneCount, target: goal.targetTasks))
+                        .accessibilityLabel("Daily goal progress")
                     Text("\(doneCount) of \(goal.targetTasks) tasks done")
                 } else {
                     Text("No daily goal set")
