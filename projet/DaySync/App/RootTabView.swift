@@ -6,6 +6,7 @@ struct RootTabView: View {
     @Environment(FocusTimerStore.self) private var focusStore
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
+    @AppStorage("onboarding.seen") private var onboardingSeen = false
 
     var body: some View {
         @Bindable var router = router
@@ -40,6 +41,9 @@ struct RootTabView: View {
                 focusStore.catchUp(in: modelContext)
                 try? await Task.sleep(for: .seconds(1))
             }
+        }
+        .sheet(isPresented: Binding(get: { !onboardingSeen }, set: { if !$0 { onboardingSeen = true } })) {
+            OnboardingView { onboardingSeen = true }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { focusStore.catchUp(in: modelContext) }

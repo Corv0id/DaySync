@@ -12,8 +12,13 @@ struct DaySyncApp: App {
     init() {
         // A try! here is acceptable: the app can't work without its store.
         self.container = try! ModelContainer(for: Schema(DaySyncSchema.models))
-        if ProcessInfo.processInfo.arguments.contains("-seedDemoData") {
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("-seedDemoData") {
             try? DemoSeeder.loadDemo(in: container.mainContext)
+            UserDefaults.standard.set(true, forKey: "onboarding.seen")   // demo and test runs skip the welcome
+        }
+        if arguments.contains("-showOnboarding") {
+            UserDefaults.standard.set(false, forKey: "onboarding.seen")
         }
     }
 

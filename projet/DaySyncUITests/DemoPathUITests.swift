@@ -212,6 +212,25 @@ final class DemoPathUITests: XCTestCase {
         XCTAssertTrue(form.waitForNonExistence(timeout: 5), "an unchanged night must save")
     }
 
+    // First launch: the welcome sheet offers demo data; it does not come back after a relaunch.
+    func testOnboardingLoadsDemoDataAndShowsOnce() {
+        app.terminate()
+        app.launchArguments = ["-showOnboarding"]
+        app.launch()
+        XCTAssertTrue(app.staticTexts["Welcome to DaySync"].waitForExistence(timeout: 5))
+        snapshot("10-onboarding")
+        app.buttons["Load demo data"].tap()
+        XCTAssertTrue(app.staticTexts["Welcome to DaySync"].waitForNonExistence(timeout: 5))
+        tab("Today").tap()
+        XCTAssertTrue(app.staticTexts["Gym"].waitForExistence(timeout: 5))
+
+        app.terminate()
+        app.launchArguments = []
+        app.launch()
+        XCTAssertTrue(app.staticTexts["Gym"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["Welcome to DaySync"].exists)
+    }
+
     // Action 1: ticking a task updates the goal progress.
     func testMarkingATaskDoneUpdatesGoal() {
         XCTAssertTrue(app.staticTexts["0 of 3 tasks done"].waitForExistence(timeout: 5))
