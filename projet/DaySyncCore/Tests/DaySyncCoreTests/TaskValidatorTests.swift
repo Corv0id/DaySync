@@ -26,6 +26,12 @@ struct TaskValidatorTests {
         #expect(ValidationError.emptyTitle.message == "Title can't be empty.")
     }
 
+    @Test func titleOfOnlyTabsAndNewlinesIsRejected() throws {
+        #expect(throws: ValidationError.emptyTitle) {
+            try TaskValidator.validate(draft("\t\n  \n", duration: 30), existingTitlesSameDay: [])
+        }
+    }
+
     @Test func validDraftIsTrimmed() throws {
         let result = try TaskValidator.validate(draft("  Revise algorithms  "), existingTitlesSameDay: [])
         #expect(result.title == "Revise algorithms")

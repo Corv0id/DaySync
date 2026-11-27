@@ -31,6 +31,23 @@ struct SleepValidatorTests {
         #expect(SleepMath.durationHours(record) == 8)
     }
 
+    @Test func sleepLimitsAreInclusive() throws {
+        let now = date(2026, 11, 22, 12, 0)
+        let oneHour = try SleepValidator.validate(bedtime: date(2026, 11, 21, 6, 0), wakeTime: date(2026, 11, 21, 7, 0),
+                                                  now: now, existingWakeDays: [], calendar: calendar)
+        #expect(SleepMath.durationHours(oneHour) == 1)
+        let sixteenHours = try SleepValidator.validate(bedtime: date(2026, 11, 21, 18, 0), wakeTime: date(2026, 11, 22, 10, 0),
+                                                       now: now, existingWakeDays: [], calendar: calendar)
+        #expect(SleepMath.durationHours(sixteenHours) == 16)
+    }
+
+    @Test func wakeExactlyNowIsAccepted() throws {
+        let wake = date(2026, 11, 21, 7, 0)
+        let record = try SleepValidator.validate(bedtime: date(2026, 11, 20, 23, 0), wakeTime: wake, now: wake,
+                                                 existingWakeDays: [], calendar: calendar)
+        #expect(record.wakeTime == wake)
+    }
+
     @Test func wakeInFutureIsRejected() throws {
         let bed = date(2026, 11, 20, 23, 0)
         let wake = date(2026, 11, 21, 7, 0)

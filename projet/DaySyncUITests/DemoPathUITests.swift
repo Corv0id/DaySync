@@ -83,6 +83,72 @@ final class DemoPathUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["0 of 5 tasks done"].waitForExistence(timeout: 3))
     }
 
+    // First launch / empty app: after "Delete all data" every screen shows its empty state and nothing crashes.
+    func testEmptyStatesAfterDeletingAllData() {
+        tab("Insights").tap()
+        app.buttons["Settings"].tap()
+        app.buttons["Delete all data"].tap()
+        app.buttons["Delete everything"].tap()
+        XCTAssertTrue(app.staticTexts["All data deleted."].waitForExistence(timeout: 3))
+        app.buttons["Done"].tap()
+
+        XCTAssertTrue(app.staticTexts["Keep logging"].waitForExistence(timeout: 5), "fallback recommendation R0")
+        XCTAssertTrue(element(showing: "0 of 0").exists, "no tasks planned this week")
+        tab("Today").tap()
+        XCTAssertTrue(app.staticTexts["No tasks"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["No daily goal set"].exists)
+        tab("Sleep").tap()
+        XCTAssertTrue(app.staticTexts["No nights logged"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["Not enough data: log at least 3 nights to see your regularity score."].exists)
+        tab("Focus").tap()
+        XCTAssertTrue(app.staticTexts["No task linked. Open a task and tap \"Focus on this task\"."].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.buttons["Start"].exists)
+    }
+
+    // M5: the same night cannot be logged twice.
+    func testDuplicateNightIsRejected() {
+        tab("Sleep").tap()
+        for attempt in 1...2 {
+            app.navigationBars["Sleep"].buttons["Log a night"].tap()
+            let form = app.navigationBars["Log a night"]
+            XCTAssertTrue(form.waitForExistence(timeout: 5))
+            form.buttons["Save"].tap()
+            if attempt == 1 {
+                XCTAssertTrue(form.waitForNonExistence(timeout: 5))
+            } else {
+                XCTAssertTrue(app.staticTexts["A night ending on this day is already recorded."].waitForExistence(timeout: 3))
+                XCTAssertTrue(form.exists)
+            }
+        }
+    }
+
+    // Editing: saving without renaming is not a duplicate; renaming to another task's title is.
+    func testEditingATaskChecksDuplicatesAgainstOtherTasksOnly() {
+        app.staticTexts["Gym"].tap()
+        app.buttons["Edit"].tap()
+        let form = app.navigationBars["Edit task"]
+        XCTAssertTrue(form.waitForExistence(timeout: 5))
+        form.buttons["Save"].tap()
+        XCTAssertTrue(form.waitForNonExistence(timeout: 5), "unchanged title must save")
+
+        app.buttons["Edit"].tap()
+        XCTAssertTrue(form.waitForExistence(timeout: 5))
+        replaceText(in: app.textFields["Title"], with: "Revise algorithms")
+        form.buttons["Save"].tap()
+        XCTAssertTrue(app.staticTexts["A task with this title already exists on this day."].waitForExistence(timeout: 3))
+        form.buttons["Cancel"].tap()
+    }
+
+    // Deleting from the detail screen asks first, returns to the list and removes the task.
+    func testDeletingATaskFromItsDetail() {
+        app.staticTexts["Gym"].tap()
+        app.buttons["Delete task"].tap()
+        app.buttons["Delete"].tap()
+        XCTAssertTrue(app.navigationBars["Today"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Revise algorithms"].exists)
+        XCTAssertFalse(app.staticTexts["Gym"].exists)
+    }
+
     // Action 1: ticking a task updates the goal progress.
     func testMarkingATaskDoneUpdatesGoal() {
         XCTAssertTrue(app.staticTexts["0 of 3 tasks done"].waitForExistence(timeout: 5))
@@ -146,6 +212,12 @@ final class DemoPathUITests: XCTestCase {
         field.tap()
         let current = field.value as? String ?? ""
         field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count) + text)
+    }
+
+    /// A `LabeledContent` row is one accessibility element whose value holds the number, so match label or value.
+    private func element(showing text: String) -> XCUIElement {
+        app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", text, text)).firstMatch
     }
 
     private func tab(_ name: String) -> XCUIElement {
