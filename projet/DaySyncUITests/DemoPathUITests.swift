@@ -67,6 +67,22 @@ final class DemoPathUITests: XCTestCase {
         app.buttons["Reset"].tap()
     }
 
+    // M5: a daily goal of 0 is rejected with a visible message; a valid goal is saved and shown.
+    func testGoalOutOfRangeIsRejectedThenValidGoalSaves() {
+        openGoalEditor()
+        let form = app.navigationBars["Daily goal"]
+        let field = app.textFields["Tasks to complete"]
+        replaceText(in: field, with: "0")
+        form.buttons["Save"].tap()
+        XCTAssertTrue(app.staticTexts["Daily goal must be between 1 and 20 tasks."].waitForExistence(timeout: 3))
+        XCTAssertTrue(form.exists, "the sheet must stay open after an error")
+
+        replaceText(in: field, with: "5")
+        form.buttons["Save"].tap()
+        XCTAssertTrue(form.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["0 of 5 tasks done"].waitForExistence(timeout: 3))
+    }
+
     // Action 1: ticking a task updates the goal progress.
     func testMarkingATaskDoneUpdatesGoal() {
         XCTAssertTrue(app.staticTexts["0 of 3 tasks done"].waitForExistence(timeout: 5))
@@ -113,6 +129,23 @@ final class DemoPathUITests: XCTestCase {
         snapshot("07-sleep-landscape")
         XCUIDevice.shared.orientation = .portrait
         XCTAssertTrue(app.navigationBars["Sleep"].waitForExistence(timeout: 5))
+    }
+
+    /// "Daily goal" is a secondary toolbar action, so iOS may put it in the overflow ("More") menu.
+    private func openGoalEditor() {
+        let direct = app.buttons["Daily goal"]
+        if !direct.waitForExistence(timeout: 2) {
+            app.navigationBars["Today"].buttons["More"].tap()
+        }
+        XCTAssertTrue(direct.waitForExistence(timeout: 3))
+        direct.tap()
+        XCTAssertTrue(app.navigationBars["Daily goal"].waitForExistence(timeout: 5))
+    }
+
+    private func replaceText(in field: XCUIElement, with text: String) {
+        field.tap()
+        let current = field.value as? String ?? ""
+        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count) + text)
     }
 
     private func tab(_ name: String) -> XCUIElement {

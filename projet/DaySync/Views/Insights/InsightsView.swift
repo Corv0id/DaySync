@@ -25,8 +25,9 @@ struct InsightsView: View {
                 LabeledContent("Tasks done", value: "\(summary.tasksCompleted) of \(summary.tasksPlanned)")
                 LabeledContent("Completion", value: summary.completionRate.formatted(.percent.precision(.fractionLength(0))))
                 LabeledContent("Focus time", value: "\(summary.focusMinutes) min")
-                LabeledContent("Average sleep", value: summary.averageSleepHours.map { String(format: "%.1f h", $0) } ?? "No nights yet")
-                LabeledContent("Sleep regularity", value: summary.regularity.map { "\($0.score)/100 · \($0.label)" } ?? "Needs 3 nights")
+                LabeledContent("Average sleep (this week)", value: summary.averageSleepHours.map { String(format: "%.1f h", $0) } ?? "No nights yet")
+                // This week's nights only; the Sleep tab scores the last 7 nights, so the two numbers can differ.
+                LabeledContent("Sleep regularity (this week)", value: summary.regularity.map { "\($0.score)/100 · \($0.label)" } ?? "Needs 3 nights this week")
             }
 
             Section("Focus minutes per day") {
