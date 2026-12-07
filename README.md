@@ -13,7 +13,7 @@ No account, no network, no backend. Everything stays on your device.
 
 ## Features
 - **Today:** tasks with a priority, an optional time slot and a duration, sorted for you. Set a daily goal and keep a streak going (days in a row with at least one task done). Swipe right to complete a task.
-- **Sleep:** log your nights, or import them from Apple Health (read-only), and get a 0–100 regularity score. An optional daily reminder goes off 15 minutes before your usual bedtime.
+- **Sleep:** log your nights, or import them from Apple Health (read-only), and get a 0–100 regularity score. An optional daily reminder goes off 15 minutes before the bedtime you choose.
 - **Focus:** a focus timer with 25/5, 50/10 or your own block lengths, and a longer break every fourth round. Start it from a task to link the session to it. It keeps counting even if you close the app.
 - **Insights:** your week in numbers and daily bars, plus up to three recommendations. Each one comes with the numbers that triggered it.
 - **Accessible:** full VoiceOver support, system text styles, and layouts that adapt to very large text sizes.
