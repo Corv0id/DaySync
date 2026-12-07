@@ -5,7 +5,7 @@ import DaySyncCore
 @testable import DaySync
 
 /// TC6: data written to the on-disk store is still there after the container is released and reopened,
-/// which is what happens when the app is fully closed and launched again (M7).
+/// which is what happens when the app is fully closed and launched again.
 @MainActor
 struct PersistenceTests {
     @Test func taskSurvivesContainerReload() throws {

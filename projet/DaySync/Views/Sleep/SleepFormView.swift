@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 import DaySyncCore
 
-/// Logs a new night or edits a saved one. All checks are done by SleepValidator; errors keep the sheet open (M5).
+/// Logs a new night or edits a saved one. All checks are done by SleepValidator; errors keep the sheet open.
 struct SleepFormView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss

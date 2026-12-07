@@ -1,4 +1,4 @@
-# Build artifacts and caches (also excluded from the submission ZIP)
+# Build artifacts and caches
 build
 DerivedData
 .build
@@ -7,5 +7,5 @@ xcuserdata
 *.xcuserstate
 .DS_Store
 
-# Submission archive (built by scripts/make_zip.sh)
+# Local archives
 EXAM_MOBILE_*.zip

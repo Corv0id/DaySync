@@ -1,6 +1,6 @@
 # Core logic specs (DaySyncCore)
 
-Exact behaviour for each business rule. Worker task files copy the relevant section verbatim. All functions are pure: they take `now: Date` and `calendar: Calendar` as parameters (never `Date()` inside), so tests are deterministic. Tests use `Calendar(identifier: .gregorian)` with `TimeZone(identifier: "UTC")!`.
+Exact behaviour for each business rule. All functions are pure: they take `now: Date` and `calendar: Calendar` as parameters (never `Date()` inside), so tests are deterministic. Tests use `Calendar(identifier: .gregorian)` with `TimeZone(identifier: "UTC")!`.
 
 ## TaskValidator (`TaskValidator.swift`)
 ```swift
@@ -105,7 +105,7 @@ public struct CompletedFocus: Equatable, Sendable { public var start: Date; publ
 
 Long break when `completedFocusBlocks % config.longBreakEvery == 0` after incrementing. Elapsed focus time while paused does not count: track `focusAccumulated` internally.
 
-**Persistence (M7):** the struct is `Codable`. The app saves it as JSON to `UserDefaults` after every event and on `scenePhase == .background`, then restores it on launch. Because `running` stores an absolute `endsAt`, the remaining time after a full close is correct. One `tick` on restore handles a phase that ended while the app was closed.
+**Persistence:** the struct is `Codable`. The app saves it as JSON to `UserDefaults` after every event and on `scenePhase == .background`, then restores it on launch. Because `running` stores an absolute `endsAt`, the remaining time after a full close is correct. One `tick` on restore handles a phase that ended while the app was closed.
 
 ## WeeklyStats (`WeeklyStats.swift`)
 ```swift

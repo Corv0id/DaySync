@@ -9,7 +9,7 @@ DaySync is a native iPhone app for students and professionals. It brings four da
 
 Optional extras, never required: a daily **bedtime reminder** (local notification, works without permission too) and a read-only **Apple Health sleep import** (manual entry stays the default). The app also has a first-launch welcome screen, swipe actions, VoiceOver labels and layouts for very large text.
 
-ISSAT Sousse mobile mini-project, Adouni Mohamed Ali, group 3. There is no account, no network and no backend; all data stays on the device.
+There is no account, no network and no backend; all data stays on the device.
 
 ## Technology and versions
 | Item | Version |
@@ -42,7 +42,7 @@ projet/
 - For running the app: an **iOS 17+ simulator runtime** (Xcode → Settings → Components, or `xcodebuild -downloadPlatform iOS`), or a real iPhone on iOS 17+.
 - No accounts, keys or network access are needed.
 
-All commands below are run from the folder that contains `projet/` (the root of the extracted ZIP).
+All commands below are run from the folder that contains `projet/` (the repository root).
 
 ## 1. Run the business-logic tests (no simulator needed)
 ```bash
@@ -87,7 +87,7 @@ The demo data is built so that Insights recommends **"Plan deep work in the morn
 
 ## Testable paths (demo path)
 1. **Launch** → the app opens on **Today** with the demo tasks and the daily goal progress.
-2. **Plan**: tap **+**, add "Prepare oral defense" (High, 30 min) → it appears at the top. Tick a task → the goal progress updates. Tap a task → its detail screen.
+2. **Plan**: tap **+**, add "Prepare the weekly review" (High, 30 min) → it appears at the top. Tick a task → the goal progress updates. Tap a task → its detail screen.
 3. **Sleep**: Sleep tab → regularity card → **+** → bedtime 23:30, wake 07:15 → the list and the score update.
 4. **Focus**: from a task detail, **Focus on this task** → the Focus tab shows the task title → Start, Pause, Resume. (Debug builds have a *demo speed* switch: 1 min focus, 20 s breaks.)
 5. **Insights**: weekly numbers and 7 daily bars → tap a recommendation → its reason with the numbers.

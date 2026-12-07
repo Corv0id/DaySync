@@ -1,7 +1,7 @@
 import SwiftUI
 import DaySyncCore
 
-/// Shows one recommendation passed from InsightsView, including the numbers that triggered it (M2).
+/// Shows one recommendation passed from InsightsView, including the numbers that triggered it.
 struct RecommendationDetailView: View {
     let recommendation: Recommendation
 

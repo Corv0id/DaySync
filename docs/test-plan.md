@@ -1,4 +1,4 @@
-# Test plan (M8)
+# Test plan
 
 Framework: **Swift Testing** (`import Testing`, `@Test`, `#expect`, `#expect(throws:)`). Fixtures use a fixed UTC Gregorian calendar and fixed dates (for example 2026-11-20). There is no `Date()` in tests, so results are reproducible on any machine.
 
@@ -12,7 +12,7 @@ Framework: **Swift Testing** (`import Testing`, `@Test`, `#expect`, `#expect(thr
 | TC5 | **State** | `FocusTimerTests.snapshotRestoreKeepsRemainingTime` | start at t0, pause at t0+10 min, encode JSON, decode, resume at t0+60 min | state running(focus); remaining = 15 min at resume |
 | TC6 | **State / persistence** (app) | `DaySyncTests/PersistenceTests.taskSurvivesContainerReload` | on-disk store in a temp dir: insert TaskItem "Persist me", save, release container, create a new container on the same URL, fetch | 1 task titled "Persist me" (simulates full app close) |
 
-TC1-TC5: `swift test --package-path projet/DaySyncCore`. TC6: `xcodebuild test` (command in TASKS.md architecture notes).
+TC1-TC5: `swift test --package-path projet/DaySyncCore`. TC6: `xcodebuild test` (see README).
 
 ## Extra automated tests (written with each core task, not counted in the 6)
 Duplicate title, title too long, duration out of range, goal out of range, sleep in future, sleep too long, duplicate night, cross-midnight normalization, task ordering, goal progress clamping, every FocusTimer transition (including ignored events), WeeklyStats on a fixed week, period scores, each rule R0-R6 firing or not.
@@ -22,7 +22,7 @@ Duplicate title, title too long, duration out of range, goal out of range, sleep
 |---|---|---|
 | MS1 | Demo path steps 1-5 (screens.md) on simulator and real iPhone | each action has a visible effect |
 | MS2 | Empty task title in the form | red message, sheet stays open, no crash |
-| MS3 | M7 state: timer running → rotate → tab switch → kill → relaunch | data present, timer remaining correct |
+| MS3 | State: timer running → rotate → tab switch → kill → relaunch | data present, timer remaining correct |
 | MS4 | Navigation: Today → TaskDetail → Focus with task context → back | task title shown on Focus; back returns to the list |
 
 The report records for each: environment (Xcode version, simulator model, iOS version, device), expected vs observed, and fixed bugs.

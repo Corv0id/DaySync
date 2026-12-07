@@ -2,7 +2,7 @@ import SwiftUI
 import DaySyncCore
 
 /// Sheet for a custom focus and break length. The limits live in FocusConfig.custom (core);
-/// an error shows its message in red and keeps the sheet open (M5).
+/// an error shows its message in red and keeps the sheet open.
 struct FocusLengthView: View {
     @Environment(FocusTimerStore.self) private var store
     @Environment(\.dismiss) private var dismiss

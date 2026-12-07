@@ -1,6 +1,6 @@
 # Recommendation logic (intelligence layer)
 
-A simple, **explainable, rule-based** method that runs entirely on the device. There is no ML and no server. Every recommendation carries the number that triggered it, so the user (and the examiner) can see *why*.
+A simple, **explainable, rule-based** method that runs entirely on the device. There is no ML and no server. Every recommendation carries the number that triggered it, so the user can see *why*.
 
 ## Inputs (last 14 days unless stated)
 - Completed tasks: `completedAt`, `priority`.
@@ -64,5 +64,5 @@ public struct Recommendation: Equatable, Sendable, Identifiable {
 
 ## Why this design
 - **Explainable:** each output has a `reason` string with the exact numbers, which makes Q8 easy to answer.
-- **Testable:** pure functions with injected `now` and `calendar`, plus fixed fixtures, give reproducible results (M8).
+- **Testable:** pure functions with injected `now` and `calendar`, plus fixed fixtures, give reproducible results.
 - **Cheap and offline**, with no permissions needed.

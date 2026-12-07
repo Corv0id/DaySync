@@ -1,7 +1,7 @@
 # Data model
 
 ## Why two layers
-- **`DaySyncCore` (Swift package, Foundation only):** plain `struct`/`enum` value types plus all business logic. It has **no SwiftData and no SwiftUI**, so `swift test` runs fast on macOS and worker tasks never need the simulator. It also avoids depending on SwiftData macros outside an Xcode app target.
+- **`DaySyncCore` (Swift package, Foundation only):** plain `struct`/`enum` value types plus all business logic. It has **no SwiftData and no SwiftUI**, so `swift test` runs fast on macOS without the simulator. It also avoids depending on SwiftData macros outside an Xcode app target.
 - **App target (`DaySync`):** SwiftData `@Model` classes, which are the persisted source of truth. Each model has a `snapshot` property that converts it to the matching core value type before calling core logic. Views never put business rules inline.
 
 This is the closest alternative to "SwiftData in the package": persistence stays in the app, and logic stays testable with `swift test`. Persistence itself is tested by TC6 (`xcodebuild test`, on-disk `ModelContainer`).

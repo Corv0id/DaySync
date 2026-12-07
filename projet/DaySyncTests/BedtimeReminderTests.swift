@@ -24,7 +24,7 @@ struct BedtimeReminderTests {
         UserDefaults(suiteName: "BedtimeReminderTests-\(UUID().uuidString)")!
     }
 
-    // Negative case (M5): permission refused → switch back off, visible message, nothing scheduled.
+    // Negative case: permission refused → switch back off, visible message, nothing scheduled.
     @Test func deniedPermissionShowsMessageAndSchedulesNothing() async {
         let center = FakeNotificationCenter(grants: false)
         let reminder = BedtimeReminder(center: center, defaults: makeDefaults())

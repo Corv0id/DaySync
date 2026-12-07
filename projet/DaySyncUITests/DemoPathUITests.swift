@@ -15,7 +15,7 @@ final class DemoPathUITests: XCTestCase {
         tab("Today").tap()
     }
 
-    // MS2 / M5: empty and duplicate titles are rejected with a visible message; a valid task is added.
+    // Empty and duplicate titles are rejected with a visible message; a valid task is added.
     func testAddTaskShowsValidationErrorsThenSaves() {
         app.buttons["Add task"].tap()
         let form = app.navigationBars["New task"]
@@ -67,7 +67,7 @@ final class DemoPathUITests: XCTestCase {
         app.buttons["Reset"].tap()
     }
 
-    // M5: a daily goal of 0 is rejected with a visible message; a valid goal is saved and shown.
+    // A daily goal of 0 is rejected with a visible message; a valid goal is saved and shown.
     func testGoalOutOfRangeIsRejectedThenValidGoalSaves() {
         openGoalEditor()
         let form = app.navigationBars["Daily goal"]
@@ -105,7 +105,7 @@ final class DemoPathUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Start"].exists)
     }
 
-    // M5: the same night cannot be logged twice.
+    // The same night cannot be logged twice.
     func testDuplicateNightIsRejected() {
         tab("Sleep").tap()
         for attempt in 1...2 {
@@ -149,7 +149,7 @@ final class DemoPathUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["Gym"].exists)
     }
 
-    // M5 (permission refused): denying notifications switches the reminder back off and explains how to enable it.
+    // Permission refused: denying notifications switches the reminder back off and explains how to enable it.
     func testBedtimeReminderDeniedShowsMessage() {
         tab("Insights").tap()
         app.buttons["Settings"].tap()
@@ -318,7 +318,7 @@ final class DemoPathUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Sleep"].exists)
     }
 
-    // Action 4 + M2: a recommendation is passed to its detail screen, which shows the reason.
+    // A recommendation is passed to its detail screen, which shows the reason.
     func testInsightsRecommendationDetail() {
         tab("Insights").tap()
         let recommendation = app.staticTexts["Plan deep work in the morning"]
@@ -337,7 +337,7 @@ final class DemoPathUITests: XCTestCase {
         snapshot("06-sleep")
     }
 
-    // M6 / accessibility: VoiceOver gets real words for the timer, the goal bar and the weekly bars.
+    // Accessibility: VoiceOver gets real words for the timer, the goal bar and the weekly bars.
     func testVoiceOverLabelsDescribeValues() {
         XCTAssertTrue(app.descendants(matching: .any)["Daily goal progress"].waitForExistence(timeout: 5))
         tab("Focus").tap()
@@ -362,7 +362,7 @@ final class DemoPathUITests: XCTestCase {
         }
     }
 
-    // M6/M7: rotation keeps the list and the selected tab.
+    // Rotation keeps the list and the selected tab.
     func testRotationKeepsScreen() {
         tab("Sleep").tap()
         XCUIDevice.shared.orientation = .landscapeLeft

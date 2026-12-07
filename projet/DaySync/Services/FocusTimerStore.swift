@@ -4,7 +4,7 @@ import SwiftData
 import DaySyncCore
 
 /// Owns the app's single FocusTimer. Every change is saved as JSON in UserDefaults, so a running timer
-/// survives a full close: the state stores an absolute end time, not a countdown (M7).
+/// survives a full close: the state stores an absolute end time, not a countdown.
 @MainActor
 @Observable
 final class FocusTimerStore {
