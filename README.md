@@ -11,6 +11,14 @@ Optional extras, never required: a daily **bedtime reminder** (local notificatio
 
 There is no account, no network and no backend; all data stays on the device.
 
+## Screenshots
+<p align="center">
+  <img src="captures/11-today-streak.png" width="200" alt="Today: tasks, daily goal and streak">
+  <img src="captures/06-sleep-regularity.png" width="200" alt="Sleep: nights and regularity score">
+  <img src="captures/03-focus-linked-task-paused.png" width="200" alt="Focus: timer linked to a task">
+  <img src="captures/04-insights-weekly-stats.png" width="200" alt="Insights: weekly stats and recommendations">
+</p>
+
 ## Technology and versions
 | Item | Version |
 |---|---|
