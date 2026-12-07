@@ -7,7 +7,7 @@ DaySync is a native iPhone app for students and professionals. It brings four da
 3. **Focus timer**: 25 min focus / 5 min break / 15 min long break by default, or 50 / 10, or a custom length (focus 5-120 min, break 1-30 min); pause, resume, skip break and reset. The timer and its length survive closing the app.
 4. **Insights**: weekly statistics and the top 3 rule-based recommendations, each with the reason behind it.
 
-Optional extras, never required: a daily **bedtime reminder** (local notification, works without permission too) and a read-only **Apple Health sleep import** (manual entry stays the default). The app also has a first-launch welcome screen, swipe actions, VoiceOver labels and layouts for very large text.
+You can also turn on a daily **bedtime reminder** and **import your sleep from Apple Health** (read-only), or keep logging nights by hand. The app has a welcome screen on first launch, swipe actions, full VoiceOver support and layouts for very large text.
 
 There is no account, no network and no backend; all data stays on the device.
 
