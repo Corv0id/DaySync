@@ -73,3 +73,7 @@ All test data uses fixed dates and a UTC calendar, so the results are the same o
 - Recommendations come from simple, explainable rules, not machine learning.
 - There's no notification when a focus block ends. The timer is still correct when you come back.
 - If you refuse notifications once, iOS won't ask again. Turn them on in *Settings → DaySync → Notifications*.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
